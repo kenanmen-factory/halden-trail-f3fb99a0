@@ -1,0 +1,86 @@
+{
+  "product_id": "halden-trail-f3fb99a0",
+  "client_name": "Halden Trail",
+  "mold_version": "policy-v1",
+  "template": "refund-desk",
+  "request": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
+  "policy": {
+    "version": "policy-v1",
+    "refundWindowDays": 30,
+    "holidayWindow": null,
+    "lateWindowEndDay": 60,
+    "lateCreditBonusPct": 0,
+    "defectCoverDays": 365,
+    "labelFee": 8,
+    "incompleteDeductionPct": 15,
+    "approvalLimit": 250,
+    "maxReturnsIn90Days": 3,
+    "approvalChannel": "#refund-approvals",
+    "signature": "Halden Trail Support"
+  },
+  "decisions": {
+    "approvalLimit": {
+      "value": 250,
+      "source": "policy page returns"
+    },
+    "labelFee": {
+      "value": 8,
+      "source": "policy page returns"
+    },
+    "refundWindowDays": {
+      "value": 30,
+      "source": "policy page returns"
+    },
+    "lateWindowEndDay": {
+      "value": 60,
+      "source": "policy page returns"
+    },
+    "defectCoverDays": {
+      "value": 365,
+      "source": "policy page returns"
+    },
+    "incompleteDeductionPct": {
+      "value": 15,
+      "source": "policy page returns"
+    },
+    "maxReturnsIn90Days": {
+      "value": 3,
+      "source": "policy page returns"
+    },
+    "approvalChannel": {
+      "value": "#refund-approvals",
+      "source": "policy page returns"
+    },
+    "signature": {
+      "value": "Halden Trail Support",
+      "source": "ivy, answer 12: \"How should replies read?...\""
+    },
+    "timeZone": {
+      "value": "America/New_York",
+      "source": "DEFAULT: world description says the shop runs on US Eastern time; confirm with IT"
+    },
+    "labelOnReturn": {
+      "value": "create a label (free on our error, charged otherwise) and deduct the fee from the refund",
+      "source": "DEFAULT: brief's examples deduct $8 from the refund; confirm with finance whether a charged label is also wanted"
+    },
+    "handToPersonReply": {
+      "value": "short acknowledgement reply, internal note, status with_person",
+      "source": "DEFAULT: brief only says 'hand to a person'"
+    }
+  },
+  "success": [
+    "Routine tickets closed without a person (target from the head of customer operations)",
+    "Zero refunds that break the policy"
+  ],
+  "defaults_to_confirm": [
+    "timeZone",
+    "labelOnReturn",
+    "handToPersonReply"
+  ],
+  "sources": {
+    "questions_asked": 25,
+    "policy_pages": [
+      "returns"
+    ]
+  }
+}
