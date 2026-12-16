@@ -1,19 +1,23 @@
 {
   "product_id": "halden-trail-f3fb99a0",
   "client_name": "Halden Trail",
-  "mold_version": "policy-v1",
+  "mold_version": "policy-1.1.0",
   "template": "refund-desk",
   "request": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
   "policy": {
-    "version": "policy-v1",
+    "version": "policy-1.1.0",
     "refundWindowDays": 30,
-    "holidayWindow": null,
+    "holidayWindow": {
+      "deliveredFrom": "11-15",
+      "deliveredTo": "12-31",
+      "refundWindowDays": 45
+    },
     "lateWindowEndDay": 60,
-    "lateCreditBonusPct": 0,
+    "lateCreditBonusPct": 10,
     "defectCoverDays": 365,
     "labelFee": 8,
     "incompleteDeductionPct": 15,
-    "approvalLimit": 250,
+    "approvalLimit": 150,
     "maxReturnsIn90Days": 3,
     "approvalChannel": "#refund-approvals",
     "signature": "Halden Trail Support"
@@ -66,6 +70,14 @@
     "handToPersonReply": {
       "value": "short acknowledgement reply, internal note, status with_person",
       "source": "DEFAULT: brief only says 'hand to a person'"
+    },
+    "change_order": {
+      "value": [
+        "orders delivered November 15 - December 31 get 45 days for a full refund",
+        "late-return store credit gets a 10% bonus after the label fee",
+        "approval limit becomes $150"
+      ],
+      "source": "change order halden-change-1 from the client"
     }
   },
   "success": [
